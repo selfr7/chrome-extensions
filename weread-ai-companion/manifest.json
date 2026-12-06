@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "WeRead AI 伴读助手",
+  "version": "0.4.0",
+  "description": "在微信读书网页版实时捕获划线，支持自定义任意 OpenAI 兼容接口与模型提问，并一键存为划线笔记",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://weread.qq.com/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "打开 AI 伴读侧边栏"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://weread.qq.com/*"
+      ],
+      "js": [
+        "inject_main.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://weread.qq.com/*"
+      ],
+      "js": [
+        "content_isolated.js"
+      ],
+      "world": "ISOLATED",
+      "run_at": "document_start"
+    }
+  ]
+}

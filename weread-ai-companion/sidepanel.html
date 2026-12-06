@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>WeRead AI 伴读助手</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>WeRead AI 伴读</h1>
+    <div class="topbar-actions">
+      <button id="syncHighlightBtn" class="icon-btn" title="拉取当前书最新划线">拉取划线</button>
+      <button id="toggleSettingsBtn" class="icon-btn" title="API 设置">API 设置</button>
+    </div>
+  </header>
+
+  <section id="settingsPanel" class="card">
+    <label class="field-label" for="apiBaseUrl">接口地址（Base URL，支持 OpenAI 兼容格式）</label>
+    <input id="apiBaseUrl" type="url" placeholder="例如 https://api.deepseek.com/v1" />
+    <div class="hint">若只填域名或 /v1，会自动补全 /chat/completions；也支持直接填完整 URL。</div>
+
+    <label class="field-label" for="apiKey">API Key</label>
+    <input id="apiKey" type="password" placeholder="粘贴你的 API Key" />
+
+    <label class="field-label" for="modelName">模型名称</label>
+    <input id="modelName" type="text" list="modelPresets" placeholder="例如 deepseek-flash / deepseek-chat" />
+    <datalist id="modelPresets">
+      <option value="deepseek-flash"></option>
+      <option value="deepseek-chat"></option>
+      <option value="deepseek-reasoner"></option>
+      <option value="gemini-2.5-flash"></option>
+      <option value="gpt-4o-mini"></option>
+    </datalist>
+
+    <div class="settings-footer">
+      <button id="saveTestBtn" class="primary-btn small-btn">保存并测试连接</button>
+      <span id="settingsStatus" class="status-text"></span>
+    </div>
+
+    <label class="checkbox-row">
+      <input id="debugCheckbox" type="checkbox" />
+      <span>开启接口调试日志（排查划线拦截路径）</span>
+    </label>
+  </section>
+
+  <section class="card highlight-card">
+    <div class="card-header">
+      <span class="badge">当前划线</span>
+      <span id="highlightMeta" class="meta">等待划线或点击上方“拉取划线”</span>
+    </div>
+    <textarea id="highlightText" class="highlight-input" rows="3" placeholder="在微信读书网页版划线会自动同步到这里；也可以直接粘贴一段文字用于提问…"></textarea>
+  </section>
+
+  <section class="quick-prompts">
+    <button class="chip" data-prompt="请用通俗易懂的语言解释这段话的核心意思。">通俗解释</button>
+    <button class="chip" data-prompt="提炼这段话的关键论点，并给出一个生活中的例子。">提炼+举例</button>
+    <button class="chip" data-prompt="这段话有什么潜在局限或反面视角？">批判性思考</button>
+  </section>
+
+  <section id="chatHistory" class="chat-history"></section>
+
+  <footer class="composer">
+    <textarea id="question" rows="2" placeholder="针对当前内容提问（Enter 发送，Shift+Enter 换行）"></textarea>
+    <div class="composer-actions">
+      <label class="checkbox-row small">
+        <input id="privateCheckbox" type="checkbox" checked />
+        <span>写回时设为私密想法</span>
+      </label>
+      <button id="askBtn" class="primary-btn">发送提问</button>
+    </div>
+  </footer>
+
+  <details id="debugDrawer" class="debug-drawer hidden">
+    <summary>接口调试日志</summary>
+    <div id="debugLogs" class="debug-logs">暂无拦截记录</div>
+  </details>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
