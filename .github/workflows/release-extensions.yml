@@ -1,0 +1,71 @@
+name: Package extension zips
+
+on:
+  pull_request:
+  push:
+    tags:
+      - "*-v*"
+  workflow_dispatch:
+    inputs:
+      plugin:
+        description: "只打包这个插件目录（留空则打包全部）"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package plugins
+        env:
+          PLUGIN_INPUT: ${{ github.event.inputs.plugin || '' }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            tag="${GITHUB_REF_NAME}"
+            plugin="${tag%-v*}"
+            version="${tag##*-v}"
+            args+=("$plugin" --expect-version "$version")
+          elif [[ -n "${PLUGIN_INPUT}" ]]; then
+            args+=("${PLUGIN_INPUT}")
+          fi
+          python3 scripts/package-extensions.py "${args[@]}"
+
+      - name: Upload zip artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: extension-zips
+          path: dist/*.zip
+          if-no-files-found: error
+
+  release:
+    needs: package
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download zip artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: extension-zips
+          path: dist
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          notes="只需要其中一个插件时，下载对应的 zip 并解压。打开 Chrome 的 chrome://extensions/，开启开发者模式，选择「加载已解压的扩展程序」，选中含 manifest.json 的插件文件夹即可。不必克隆整个仓库。"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" dist/*.zip --clobber
+          else
+            gh release create "$tag" dist/*.zip --title "$tag" --notes "$notes"
+          fi
