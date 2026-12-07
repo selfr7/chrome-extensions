@@ -37,3 +37,8 @@ python3 scripts/package-extensions.py weread-ai-companion
 ```
 
 发布新版本时，更新该插件 `manifest.json` 的 `version`，把上表的下载链接改成新文件名，然后推送标签 `<目录名>-v<版本>`（例如 `weread-ai-companion-v0.4.1`）。[打包工作流](.github/workflows/release-extensions.yml) 会生成 zip 并附到同名 GitHub Release 上。
+
+## 隐私与免责声明
+
+- 所有扩展均在用户本地浏览器运行，API Key 与阅读笔记等配置仅保存于浏览器本地存储（`chrome.storage.local`），详见 [PRIVACY.md](./PRIVACY.md)。
+- 本仓库中的第三方辅助工具与对应网站官方（如微信读书 / 腾讯）无隶属关系，仅供个人学习与效率提升使用。
