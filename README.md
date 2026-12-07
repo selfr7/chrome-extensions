@@ -8,7 +8,7 @@
 
 | 插件名称 | 目录 | 简介 | 下载 |
 | :--- | :--- | :--- | :--- |
-| **WeRead AI 伴读助手** | [`weread-ai-companion/`](./weread-ai-companion/) | 微信读书网页版实时捕获划线，侧边栏向自定义 AI 接口提问，并一键写回划线笔记 | [weread-ai-companion-v0.4.0.zip](https://github.com/selfr7/chrome-extensions/releases/download/weread-ai-companion-v0.4.0/weread-ai-companion-v0.4.0.zip) |
+| **WeRead AI 伴读助手** | [`weread-ai-companion/`](./weread-ai-companion/) | 微信读书网页版，实时捕获最近一条笔记划线（直线波浪线马克笔），侧边栏向自定义 AI （需要使用自定义的aiapikey）提问，并一键写回划线笔记 | [weread-ai-companion-v0.4.0.zip](https://github.com/selfr7/chrome-extensions/releases/download/weread-ai-companion-v0.4.0/weread-ai-companion-v0.4.0.zip) |
 
 ## 安装方式（开发者模式）
 
